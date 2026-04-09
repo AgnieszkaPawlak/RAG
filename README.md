@@ -13,15 +13,15 @@ A Java-based demonstration of **Retrieval-Augmented Generation (RAG)** applied t
 
 | Class | LLM Provider | Notes |
 |---|---|---|
-| `CompletedRAGDemo` | Google Gemini (cloud) | Requires a Google AI API key |
-| `OllamaRAGDemo` | Ollama (local) | Runs entirely on-premise, no API key needed |
+| `GeminiApiRAG` | Google Gemini (cloud) | Requires a Google AI API key |
+| `OllamaRAG` | Ollama (local) | Runs entirely on-premise, no API key needed |
 
 ## Prerequisites
 
 - **Java 21+**
 - **Maven 3.8+**
-- For `CompletedRAGDemo`: API key from [Google AI Studio](https://aistudio.google.com/apikey) (free tier available)
-- For `OllamaRAGDemo`: [Ollama](https://ollama.com/) installed locally
+- For `GeminiApiRAG`: API key from [Google AI Studio](https://aistudio.google.com/apikey)
+- For `OllamaRAG`: [Ollama](https://ollama.com/) installed locally
 
 ### Ollama Setup
 
@@ -53,10 +53,10 @@ cp .env.example .env
 
 | Variable | Used by | Default | Description |
 |---|---|---|---|
-| `GEMINI_API_KEY` | `CompletedRAGDemo` | — | Google AI API key (required) |
-| `GEMINI_MODEL` | `CompletedRAGDemo` | `gemini-2.5-flash` | Gemini model identifier |
-| `OLLAMA_URL` | `OllamaRAGDemo` | `http://localhost:11434/api/generate` | Ollama API endpoint |
-| `OLLAMA_MODEL` | `OllamaRAGDemo` | `phi3` | Local model name |
+| `GEMINI_API_KEY` | `GeminiApiRAG` | — | Google AI API key (required) |
+| `GEMINI_MODEL` | `GeminiApiRAG` | `gemini-2.5-flash` | Gemini model identifier |
+| `OLLAMA_URL` | `OllamaRAG` | `http://localhost:11434/api/generate` | Ollama API endpoint |
+| `OLLAMA_MODEL` | `OllamaRAG` | `phi3` | Local model name |
 
 ## Build & Run
 
@@ -69,13 +69,13 @@ mvn clean compile
 ### Run with Gemini (cloud)
 
 ```bash
-mvn compile exec:java -Dexec.mainClass="CompletedRAGDemo"
+mvn compile exec:java -Dexec.mainClass="GeminiApiRAG"
 ```
 
 ### Run with Ollama (local)
 
 ```bash
-mvn compile exec:java -Dexec.mainClass="OllamaRAGDemo"
+mvn compile exec:java -Dexec.mainClass="OllamaRAG"
 ```
 
 > **Tip:** In VS Code with the Java Extension Pack, click the **Run** button above the `main` method.
@@ -84,8 +84,8 @@ mvn compile exec:java -Dexec.mainClass="OllamaRAGDemo"
 
 ```
 src/main/java/
-  CompletedRAGDemo.java       # Gemini-backed RAG pipeline
-  OllamaRAGDemo.java          # Ollama-backed RAG pipeline
+  GeminiApiRAG.java            # Gemini-backed RAG pipeline
+  OllamaRAG.java               # Ollama-backed RAG pipeline
 src/main/resources/data/      # User story corpus (plain text documents)
 .env.example                  # Environment variable template
 pom.xml                       # Maven project descriptor
